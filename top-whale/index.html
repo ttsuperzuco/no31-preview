@@ -4,7 +4,7 @@
 <title>No.31 見本 クジラ</title>
 <meta name="claude:search" content="A sample top page for a jojoba oil brand called No.31. It looks like an old American apothecary: cream paper, brick red and gold, sepia film photos framed like tickets. A visitor reads the brand line, sees the product and the four-chapter story, and reaches the online store.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,500&family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: quiet, old-fashioned, like a pharmacy that has sold one good oil for a hundred years
    IDEA: a printed label and cinema ticket from an old American apothecary
@@ -41,6 +41,19 @@ h1{font-size:clamp(30px,min(5vw,6.5vh),52px);line-height:1.08;margin:clamp(4px,1
 .photo{padding:clamp(8px,2vh,24px) max(5vw,18px) clamp(50px,6vw,80px)}
 .photo img{width:100%;height:clamp(220px,38vw,480px);object-fit:cover;object-position:center 42%}
 .band{background:var(--brick);color:#f3e6d3;text-align:center;letter-spacing:.3em;font-size:13px;padding:10px}
+.kicker b{font-weight:400;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:17px;letter-spacing:.08em;color:var(--brick);margin-left:.5em}
+/* 案A＝大きな数字 */
+.bignum{font-family:"Cormorant Garamond",Georgia,serif;font-weight:300;font-variant-numeric:lining-nums;font-size:clamp(56px,min(11vw,13vh),128px);line-height:1;letter-spacing:.04em;margin:clamp(4px,1.2vh,12px) 0 0;color:var(--ink)}
+.bigsub{font-size:clamp(18px,min(2.2vw,3vh),24px);color:var(--soft);margin-top:clamp(4px,1vh,10px)}
+.bigzh{font-size:15px;letter-spacing:.3em;margin-top:clamp(4px,1vh,10px)}
+/* 案C＝証書・刻印 */
+.seal{display:inline-block;margin-top:clamp(6px,1.5vh,16px);padding:clamp(10px,2vh,20px) clamp(22px,4vw,56px);border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);position:relative}
+.seal::before,.seal::after{content:"";position:absolute;left:0;right:0;height:1px;background:var(--gold)}
+.seal::before{top:4px}.seal::after{bottom:4px}
+.seal .cap{font-size:12px;letter-spacing:.45em;color:var(--brick)}
+.seal .num{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-variant-numeric:lining-nums;font-size:clamp(46px,min(8vw,10vh),96px);line-height:1.05;letter-spacing:.06em}
+.seal .num span{color:var(--gold);font-size:.4em;vertical-align:middle;margin:0 .5em}
+.sealzh{font-size:15px;letter-spacing:.18em;color:var(--soft);margin-top:clamp(6px,1.5vh,14px)}
 /* 商品 */
 .shop{padding:clamp(50px,6vw,90px) 0}
 .card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;border:1px solid var(--line);padding:clamp(18px,3vw,34px);background:rgba(255,255,255,.22)}
@@ -88,7 +101,7 @@ footer .copy{border-top:1px solid #4a3c2e;margin-top:34px;padding-top:18px;font-
 
 <main id="top">
 <section class="hero"><div class="wrap">
- <div class="kicker">荷荷芭精華</div>
+<div class="kicker">荷荷芭精華<b>No.31</b></div>
  <h1 class="it">The Finest of 1,500+ Varieties</h1>
  <div class="poem">
   <div class="zh">沙漠的夜，<br>一滴金色的油。</div>
