@@ -1,0 +1,83 @@
+<!DOCTYPE html><html lang="ja"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>No.31 クジラの代わり4案</title>
+<meta name="claude:search" content="A comparison of four sepia treatments of the No.31 bottle photo placed in the same page section, next to the original whale photo, to choose the image for the site."><style>
+:root{--paper:#f3ece0;--paper2:#ebe1d0;--ink:#2b2118;--brick:#8a2b1c;--gold:#9a7a45;--line:#c9b89a}
+*{box-sizing:border-box}
+body{margin:0;background:#d9d4cc;font-family:Georgia,"Times New Roman","PMingLiU","MingLiU",serif;color:var(--ink)}
+.memo{font-family:"Yu Gothic","Meiryo",sans-serif;background:#222;color:#fff;padding:18px 28px;font-size:14px;line-height:1.8}
+.memo b{font-size:18px}
+.tag{font-family:"Yu Gothic","Meiryo",sans-serif;display:block;background:#222;color:#fff;padding:14px 28px;font-size:15px;margin-top:50px;line-height:1.7}
+.tag b{font-size:20px;margin-right:10px}
+.site{max-width:1280px;margin:0 auto;background:var(--paper);box-shadow:0 4px 30px rgba(0,0,0,.25);overflow:hidden;position:relative}
+/* 紙の質感 */
+.site::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;z-index:5;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .35  0 0 0 0 .22  0 0 0 .35 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 40px;font-size:13px;letter-spacing:.18em;position:relative;z-index:6}
+nav .logo{font-size:26px;letter-spacing:.02em;font-style:italic;color:var(--brick)}
+nav .menu span{margin-left:26px}
+.it{font-style:italic}
+.center{text-align:center}
+.rule{width:140px;height:1px;background:var(--gold);margin:18px auto;position:relative}
+.rule::after{content:"✦";position:absolute;left:50%;top:-9px;transform:translateX(-50%);background:var(--paper);padding:0 8px;color:var(--gold);font-size:12px}
+.ticket{-webkit-mask:radial-gradient(circle at 0 0,#0000 34px,#000 35px) top left,radial-gradient(circle at 100% 0,#0000 34px,#000 35px) top right,radial-gradient(circle at 0 100%,#0000 34px,#000 35px) bottom left,radial-gradient(circle at 100% 100%,#0000 34px,#000 35px) bottom right;-webkit-mask-size:51% 51%;-webkit-mask-repeat:no-repeat}
+.band{background:var(--brick);color:#f3e6d3;text-align:center;letter-spacing:.3em;font-size:13px;padding:9px}
+.btn{display:inline-block;border:1px solid currentColor;padding:12px 38px;letter-spacing:.25em;font-size:13px}
+.sepia{filter:sepia(.55) saturate(.8) contrast(1.05)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.zh{font-size:15px;line-height:2.1;letter-spacing:.08em}
+.en{font-size:13px;line-height:1.9;font-style:italic;color:#5a4a3a}
+.card{border:1px solid var(--line);padding:28px;background:rgba(255,255,255,.25)}
+.lim{display:inline-block;background:var(--brick);color:#fff;font-size:12px;padding:2px 8px;margin-right:8px;font-style:normal;letter-spacing:.1em}
+.price{font-size:20px;margin:8px 0}
+
+/* 案A */
+.a-hero{display:grid;grid-template-columns:1fr 520px 1fr;align-items:center;padding:30px 0 60px;position:relative}
+.a-hero .side{font-size:13px;letter-spacing:.3em;writing-mode:vertical-rl;margin:auto;color:#6b5a45}
+.a-hero img{width:520px;box-shadow:0 12px 40px rgba(60,40,20,.35);border:10px solid #fbf6ec}
+.chapters{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;padding:0 40px 60px}
+.chapters img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.chapters .n{font-size:28px;color:var(--brick);font-style:italic;margin-top:10px}
+.chapters .t{font-size:14px;letter-spacing:.1em;margin-top:4px}
+
+/* 案B */
+.b-hero{position:relative;height:720px;overflow:hidden}
+.b-hero img{width:100%;height:100%;object-fit:cover}
+.b-hero .over{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#f6ecdc;text-shadow:0 2px 20px rgba(0,0,0,.6);background:linear-gradient(rgba(30,20,10,.15),rgba(30,20,10,.45))}
+.b-hero .big{font-size:110px;line-height:1;font-style:italic}
+.b-hero .sub{letter-spacing:.35em;font-size:14px;margin-top:14px}
+.b-hero nav{position:absolute;top:0;left:0;right:0;color:#f6ecdc}
+.b-hero nav .logo{color:#f6ecdc}
+
+/* 案C */
+.c-hero{position:relative;height:640px}
+.c-hero img{width:100%;height:100%;object-fit:cover}
+.c-hero .over{position:absolute;left:0;right:0;bottom:70px;text-align:center;color:#f6ecdc}
+.c-top{background:#2b2118;color:#e9dcc6;font-size:12px;text-align:center;padding:8px;letter-spacing:.2em}
+.c-nav{display:flex;justify-content:center;gap:34px;font-size:13px;letter-spacing:.2em;padding:6px 0 16px}
+.shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding:0 60px 60px}
+.shelf .p{text-align:center}
+.shelf .p .imgw{background:var(--paper2);padding:24px}
+.shelf .p img{width:100%;aspect-ratio:1;object-fit:cover}
+</style></head><body>
+<div class="memo"><b>案Bのクジラの場所を、瓶の写真に入れ替えた見本（4案）</b><br>瓶の写真の色・明るさ・粒の感じを、クジラの写真に合わせました。瓶そのものは元の写真のまま（AIで描き直していません）。</div>
+<div class="tag"><b>いまのクジラ（見本の元）</b></div>
+<div class="site"><div class="center" style="padding:70px 0 30px"><div style="font-size:12px;letter-spacing:.3em;color:#7a6a55">荷荷芭精華</div><div class="it" style="font-size:40px;margin-top:8px">The Finest of 1,500+ Varieties</div>
+<div class="two" style="max-width:900px;margin:40px auto 0;text-align:left;align-items:start"><div class="zh">（中国語の短い詩のような説明が入ります）<br>沙漠的夜，<br>一滴金色的油。</div><div class="en">(English lines go here)<br>Night in the desert.<br>A single golden drop.</div></div></div>
+<div style="padding:20px 90px 60px"><img class="ticket" src="i/story1_e191cf.jpg" style="width:100%;height:440px;object-fit:cover;object-position:center 55%"></div></div>
+<div class="tag"><b>①セピア・暗め（いちばんクジラに近い落ち着き）</b></div>
+<div class="site"><div class="center" style="padding:70px 0 30px"><div style="font-size:12px;letter-spacing:.3em;color:#7a6a55">荷荷芭精華</div><div class="it" style="font-size:40px;margin-top:8px">The Finest of 1,500+ Varieties</div>
+<div class="two" style="max-width:900px;margin:40px auto 0;text-align:left;align-items:start"><div class="zh">（中国語の短い詩のような説明が入ります）<br>沙漠的夜，<br>一滴金色的油。</div><div class="en">(English lines go here)<br>Night in the desert.<br>A single golden drop.</div></div></div>
+<div style="padding:20px 90px 60px"><img class="ticket" src="i/v1__b43306.jpg" style="width:100%;height:440px;object-fit:cover;object-position:center 55%"></div></div>
+<div class="tag"><b>②セピア・明るめ（クジラと同じ明るさ）</b></div>
+<div class="site"><div class="center" style="padding:70px 0 30px"><div style="font-size:12px;letter-spacing:.3em;color:#7a6a55">荷荷芭精華</div><div class="it" style="font-size:40px;margin-top:8px">The Finest of 1,500+ Varieties</div>
+<div class="two" style="max-width:900px;margin:40px auto 0;text-align:left;align-items:start"><div class="zh">（中国語の短い詩のような説明が入ります）<br>沙漠的夜，<br>一滴金色的油。</div><div class="en">(English lines go here)<br>Night in the desert.<br>A single golden drop.</div></div></div>
+<div style="padding:20px 90px 60px"><img class="ticket" src="i/v2__014618.jpg" style="width:100%;height:440px;object-fit:cover;object-position:center 55%"></div></div>
+<div class="tag"><b>③まわりはセピア・瓶だけ元の色</b></div>
+<div class="site"><div class="center" style="padding:70px 0 30px"><div style="font-size:12px;letter-spacing:.3em;color:#7a6a55">荷荷芭精華</div><div class="it" style="font-size:40px;margin-top:8px">The Finest of 1,500+ Varieties</div>
+<div class="two" style="max-width:900px;margin:40px auto 0;text-align:left;align-items:start"><div class="zh">（中国語の短い詩のような説明が入ります）<br>沙漠的夜，<br>一滴金色的油。</div><div class="en">(English lines go here)<br>Night in the desert.<br>A single golden drop.</div></div></div>
+<div style="padding:20px 90px 60px"><img class="ticket" src="i/v3__1830a9.jpg" style="width:100%;height:440px;object-fit:cover;object-position:center 55%"></div></div>
+<div class="tag"><b>④まわりはセピア・瓶は少し色あせ</b></div>
+<div class="site"><div class="center" style="padding:70px 0 30px"><div style="font-size:12px;letter-spacing:.3em;color:#7a6a55">荷荷芭精華</div><div class="it" style="font-size:40px;margin-top:8px">The Finest of 1,500+ Varieties</div>
+<div class="two" style="max-width:900px;margin:40px auto 0;text-align:left;align-items:start"><div class="zh">（中国語の短い詩のような説明が入ります）<br>沙漠的夜，<br>一滴金色的油。</div><div class="en">(English lines go here)<br>Night in the desert.<br>A single golden drop.</div></div></div>
+<div style="padding:20px 90px 60px"><img class="ticket" src="i/v4__b04af4.jpg" style="width:100%;height:440px;object-fit:cover;object-position:center 55%"></div></div>
+<div style="height:60px"></div>
+<script>function fit(){var z=Math.min(1,innerWidth/1300);document.querySelectorAll(".site").forEach(function(e){e.style.zoom=z});}fit();addEventListener("resize",fit);</script></body></html>

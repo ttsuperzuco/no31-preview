@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>No.31 トップページ案A〜C</title>
+<meta name="claude:search" content="A sample set of three top-page designs for the No.31 jojoba oil site: a label door, a sepia film page and an apothecary shelf. Each is a full website mock-up on cream paper with brick red and gold.">
+<style>
+:root{--paper:#f3ece0;--paper2:#ebe1d0;--ink:#2b2118;--brick:#8a2b1c;--gold:#9a7a45;--line:#c9b89a}
+*{box-sizing:border-box}
+body{margin:0;background:#d9d4cc;font-family:Georgia,"Times New Roman","PMingLiU","MingLiU",serif;color:var(--ink)}
+.memo{font-family:"Yu Gothic","Meiryo",sans-serif;background:#222;color:#fff;padding:18px 28px;font-size:14px;line-height:1.8}
+.memo b{font-size:18px}
+.tag{font-family:"Yu Gothic","Meiryo",sans-serif;display:block;background:#222;color:#fff;padding:14px 28px;font-size:15px;margin-top:50px;line-height:1.7}
+.tag b{font-size:20px;margin-right:10px}
+.site{max-width:1280px;margin:0 auto;background:var(--paper);box-shadow:0 4px 30px rgba(0,0,0,.25);overflow:hidden;position:relative}
+/* 紙の質感 */
+.site::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;z-index:5;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .35  0 0 0 0 .22  0 0 0 .35 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 40px;font-size:13px;letter-spacing:.18em;position:relative;z-index:6}
+nav .logo{font-size:26px;letter-spacing:.02em;font-style:italic;color:var(--brick)}
+nav .menu span{margin-left:26px}
+.it{font-style:italic}
+.center{text-align:center}
+.rule{width:140px;height:1px;background:var(--gold);margin:18px auto;position:relative}
+.rule::after{content:"✦";position:absolute;left:50%;top:-9px;transform:translateX(-50%);background:var(--paper);padding:0 8px;color:var(--gold);font-size:12px}
+.ticket{-webkit-mask:radial-gradient(circle at 0 0,#0000 34px,#000 35px) top left,radial-gradient(circle at 100% 0,#0000 34px,#000 35px) top right,radial-gradient(circle at 0 100%,#0000 34px,#000 35px) bottom left,radial-gradient(circle at 100% 100%,#0000 34px,#000 35px) bottom right;-webkit-mask-size:51% 51%;-webkit-mask-repeat:no-repeat}
+.band{background:var(--brick);color:#f3e6d3;text-align:center;letter-spacing:.3em;font-size:13px;padding:9px}
+.btn{display:inline-block;border:1px solid currentColor;padding:12px 38px;letter-spacing:.25em;font-size:13px}
+.sepia{filter:sepia(.55) saturate(.8) contrast(1.05)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.zh{font-size:15px;line-height:2.1;letter-spacing:.08em}
+.en{font-size:13px;line-height:1.9;font-style:italic;color:#5a4a3a}
+.card{border:1px solid var(--line);padding:28px;background:rgba(255,255,255,.25)}
+.lim{display:inline-block;background:var(--brick);color:#fff;font-size:12px;padding:2px 8px;margin-right:8px;font-style:normal;letter-spacing:.1em}
+.price{font-size:20px;margin:8px 0}
+
+/* 案A */
+.a-hero{display:grid;grid-template-columns:1fr 520px 1fr;align-items:center;padding:30px 0 60px;position:relative}
+.a-hero .side{font-size:13px;letter-spacing:.3em;writing-mode:vertical-rl;margin:auto;color:#6b5a45}
+.a-hero img{width:520px;box-shadow:0 12px 40px rgba(60,40,20,.35);border:10px solid #fbf6ec}
+.chapters{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;padding:0 40px 60px}
+.chapters img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.chapters .n{font-size:28px;color:var(--brick);font-style:italic;margin-top:10px}
+.chapters .t{font-size:14px;letter-spacing:.1em;margin-top:4px}
+
+/* 案B */
+.b-hero{position:relative;height:720px;overflow:hidden}
+.b-hero img{width:100%;height:100%;object-fit:cover}
+.b-hero .over{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#f6ecdc;text-shadow:0 2px 20px rgba(0,0,0,.6);background:linear-gradient(rgba(30,20,10,.15),rgba(30,20,10,.45))}
+.b-hero .big{font-size:110px;line-height:1;font-style:italic}
+.b-hero .sub{letter-spacing:.35em;font-size:14px;margin-top:14px}
+.b-hero nav{position:absolute;top:0;left:0;right:0;color:#f6ecdc}
+.b-hero nav .logo{color:#f6ecdc}
+
+/* 案C */
+.c-hero{position:relative;height:640px}
+.c-hero img{width:100%;height:100%;object-fit:cover}
+.c-hero .over{position:absolute;left:0;right:0;bottom:70px;text-align:center;color:#f6ecdc}
+.c-top{background:#2b2118;color:#e9dcc6;font-size:12px;text-align:center;padding:8px;letter-spacing:.2em}
+.c-nav{display:flex;justify-content:center;gap:34px;font-size:13px;letter-spacing:.2em;padding:6px 0 16px}
+.shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding:0 60px 60px}
+.shelf .p{text-align:center}
+.shelf .p .imgw{background:var(--paper2);padding:24px}
+.shelf .p img{width:100%;aspect-ratio:1;object-fit:cover}
+</style></head><body>
+
+<div class="memo"><b>No.31 トップページのデザイン案（見本・まだ公開しません）</b><br>
+土台＝No.31のラベル（古い版画のような絵・赤茶と金・生成りの紙）。写真の質感＝GENDYのようなセピアの映画調。並べ方＝イソップのように落ち着いて、余白を大きく。<br>
+画像は今あるNo.31の写真を使っています（物語の4枚はもともとセピア）。文字の書体は見本用の仮の物です。値段や文は仮置きです。</div>
+
+<!-- ================= 案A ================= -->
+<div class="tag"><b>案A　ラベルの扉</b>最初の画面はラベルの絵そのもの。古い薬局の看板のように、ラベルを額に入れて真ん中に飾る。その下に「物語の4章」と商品。一番No.31らしく、ほかと間違えられない形。</div>
+<div class="site">
+ <nav><span class="logo">№31</span><span class="menu"><span>商品</span><span>品牌故事</span><span>使用方法</span><span>會員</span><span>購物車</span></span></nav>
+ <div class="a-hero">
+  <div class="side">FROM THE DESERT OF ARIZONA</div>
+  <img src="i/label_b23882.jpg" alt="">
+  <div class="side">FINEST OF 1,500+ VARIETIES</div>
+ </div>
+ <div class="band">A DESERT MIRACLE · SAVING THE PHILOSOPHER OF THE SEA</div>
+ <div class="center" style="padding:60px 0 30px"><div class="it" style="font-size:34px">The Story of No.31</div><div class="rule"></div><div class="zh">從沙漠誕生的一滴，守護了大海的哲學家。</div></div>
+ <div class="chapters">
+  <div><img class="ticket" src="i/story1_e191cf.jpg"><div class="n">I.</div><div class="t">大海的哲學家</div></div>
+  <div><img class="ticket" src="i/story2_af3fae.jpg"><div class="n">II.</div><div class="t">一個國家的選擇</div></div>
+  <div><img class="ticket" src="i/story3_8a64ef.jpg"><div class="n">III.</div><div class="t">1,500 種之中</div></div>
+  <div><img class="ticket" src="i/story4_4b27d4.jpg"><div class="n">IV.</div><div class="t">亞利桑那的夜</div></div>
+ </div>
+ <div style="padding:0 80px 80px"><div class="card two">
+  <img class="ticket" src="i/product_e71333.jpg" style="width:100%">
+  <div><div class="it" style="font-size:16px"><span class="lim">No.31</span>Jojoba Essence</div>
+   <div style="font-size:30px;margin-top:10px">荷荷芭精華 No.31</div><div class="rule" style="margin-left:0"></div>
+   <div class="price">NT$ ○○○</div><div class="zh">（商品の説明文が入ります）</div><br><span class="btn">加入購物車</span></div>
+ </div></div>
+</div>
+
+<!-- ================= 案B ================= -->
+<div class="tag"><b>案B　セピアの映画（GENDYに一番近い）</b>最初の画面は横いっぱいのセピア写真に、大きな「№31」を白で重ねる。赤茶の帯で区切り、商品はGENDYのように角を丸く切り抜いた写真と、細い線の枠で見せる。大人の高級感が一番出る形。</div>
+<div class="site">
+ <div class="b-hero">
+  <img src="i/story4_4b27d4.jpg" style="object-position:center 60%">
+  <nav><span class="logo">№31</span><span class="menu"><span>SHOP</span><span>STORY</span><span>HOW TO USE</span><span>MEMBER</span><span>CART</span></span></nav>
+  <div class="over"><div class="it" style="font-size:18px;letter-spacing:.15em">Jojoba Essence from the Desert</div><div class="big">№31</div><div class="sub">ARIZONA · U.S.A.</div></div>
+ </div>
+ <div class="center" style="padding:80px 0 40px"><div style="font-size:12px;letter-spacing:.3em;color:#7a6a55">荷荷芭精華</div><div class="it" style="font-size:40px;margin-top:8px">The Finest of 1,500+ Varieties</div>
+ <div class="two" style="max-width:900px;margin:40px auto 0;text-align:left;align-items:start"><div class="zh">（中国語の短い詩のような説明が入ります）<br>沙漠的夜，<br>一滴金色的油。</div><div class="en">(English lines go here)<br>Night in the desert.<br>A single golden drop.</div></div></div>
+ <div style="padding:20px 90px 60px"><img class="ticket" src="i/v1__b43306.jpg" style="width:100%;height:440px;object-fit:cover;object-position:center 55%"></div>
+ <div class="band">ONLINE STORE</div>
+ <div style="padding:50px 90px 80px"><div class="card">
+  <div class="it" style="font-size:18px;border-bottom:1px solid var(--line);padding-bottom:10px"><span class="lim">Limited</span>No.31 Jojoba Essence</div>
+  <div class="two" style="margin-top:24px"><img src="i/hero_pc_828b44.jpg" style="width:100%" class="sepia"><div><div class="price">NT$ ○○○</div><div class="zh">（容量・使い方の要点が入ります）</div><br><span class="btn" style="background:var(--brick);color:#fff;border-color:var(--brick)">加入購物車</span></div></div>
+ </div></div>
+</div>
+
+<!-- ================= 案C ================= -->
+<div class="tag"><b>案C　イソップ型・古い薬局の棚</b>イソップと同じ並び（上に写真1枚と短い一文 → 下に商品の棚）。色と書体だけ古いアメリカに寄せる。商品が増えた時に一番並べやすく、広告から来た方にも「何を売っているか」が一目で分かる形。</div>
+<div class="site">
+ <div class="c-top">超商取貨免運費</div>
+ <nav style="justify-content:center;padding-bottom:4px"><span class="logo" style="font-size:30px">№31 &nbsp;<span style="font-size:14px;letter-spacing:.3em;font-style:normal;color:var(--ink)">JOJOBA ESSENCE</span></span></nav>
+ <div class="c-nav"><span>全部商品</span><span>品牌故事</span><span>使用方法</span><span>常見問題</span><span>會員</span><span>購物車</span></div>
+ <div class="c-hero"><img class="sepia" src="i/hero_pc_828b44.jpg"><div class="over"><div class="it" style="font-size:16px;letter-spacing:.2em">From the Desert of Arizona</div><div style="font-size:34px;margin:10px 0 22px;letter-spacing:.1em">從沙漠而來的一滴</div><span class="btn">探索商品</span></div></div>
+ <div class="center" style="padding:60px 0 30px"><div class="it" style="font-size:30px">The Apothecary</div><div class="rule"></div></div>
+ <div class="shelf">
+  <div class="p"><div class="imgw"><img src="i/product_e71333.jpg"></div><div style="margin-top:14px;font-size:17px">荷荷芭精華 No.31</div><div class="en">（容量）</div><div class="price" style="font-size:16px">NT$ ○○○</div></div>
+  <div class="p"><div class="imgw"><img src="i/label_b23882.jpg"></div><div style="margin-top:14px;font-size:17px">（次の商品）</div><div class="en">—</div><div class="price" style="font-size:16px">NT$ ○○○</div></div>
+  <div class="p"><div class="imgw"><img src="i/bottle_blue_97ed6f.jpg" class="sepia"></div><div style="margin-top:14px;font-size:17px">（ギフトのセット）</div><div class="en">—</div><div class="price" style="font-size:16px">NT$ ○○○</div></div>
+ </div>
+ <div class="two" style="padding:0 60px 80px"><img src="i/story3_8a64ef.jpg" style="width:100%"><div><div class="it" style="font-size:28px">Finest of 1,500+ Varieties</div><div class="rule" style="margin-left:0"></div><div class="zh">（品牌故事の短い文が入ります）</div><br><span class="btn">閱讀品牌故事</span></div></div>
+</div>
+<div style="height:60px"></div>
+<script>function fit(){var z=Math.min(1,innerWidth/1300);document.querySelectorAll(".site").forEach(function(e){e.style.zoom=z});}fit();addEventListener("resize",fit);</script>
+</body></html>
