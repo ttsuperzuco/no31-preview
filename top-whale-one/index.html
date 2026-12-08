@@ -42,6 +42,9 @@ h1{font-size:clamp(30px,min(5vw,6.5vh),52px);line-height:1.08;margin:clamp(4px,1
 .photo img{width:100%;height:clamp(220px,38vw,480px);object-fit:cover;object-position:center 42%}
 .band{background:var(--brick);color:#f3e6d3;text-align:center;letter-spacing:.3em;font-size:13px;padding:10px}
 .kicker b{font-weight:400;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:17px;letter-spacing:.08em;color:var(--brick);margin-left:.5em}
+.solo h1{font-size:clamp(38px,min(6.4vw,8vh),74px);font-weight:300;letter-spacing:.02em;margin-top:clamp(8px,1.8vh,18px)}
+.solo .rule{width:96px;margin:clamp(16px,3vh,30px) auto 0}
+.hero:has(.solo){padding:clamp(24px,7vh,96px) 0 clamp(20px,4.5vh,56px)}
 /* 案A＝大きな数字 */
 .bignum{font-family:"Cormorant Garamond",Georgia,serif;font-weight:300;font-variant-numeric:lining-nums;font-size:clamp(56px,min(11vw,13vh),128px);line-height:1;letter-spacing:.04em;margin:clamp(4px,1.2vh,12px) 0 0;color:var(--ink)}
 .bigsub{font-size:clamp(18px,min(2.2vw,3vh),24px);color:var(--soft);margin-top:clamp(4px,1vh,10px)}
@@ -101,12 +104,11 @@ footer .copy{border-top:1px solid #4a3c2e;margin-top:34px;padding-top:18px;font-
 
 <main id="top">
 <section class="hero"><div class="wrap">
-<div class="kicker">荷荷芭精華<b>No.31</b></div>
+<div class="solo">
+ <div class="kicker">荷荷芭精華<b>No.31</b></div>
  <h1 class="it">One in 1,500,000</h1>
- <div class="poem">
-  <div class="zh">從150萬棵荷荷芭樹中，<br>選出的一滴。</div>
-  <div class="en it">Chosen from 1,500,000 jojoba trees.<br>A single golden drop.</div>
- </div>
+ <div class="rule"></div>
+</div>
 </div></section>
 <div class="photo" style="max-width:1240px;margin:0 auto"><img class="ticket" src="img/hero.jpg" alt="No.31"></div>
 
