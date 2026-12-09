@@ -6,7 +6,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,500&family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* 物語のページ＝PV動画の字幕をそのまま4章に分けた物（2026-12-09まるちゃん「じっさいのおれのPV動画にそって」）
-   文は PV（商品ページ_本物_中国語.html の映像の字幕）から1字も足さずに写す。字は動画と同じ縦書きの明朝 */
+   文は PV（商品ページ_本物_中国語.html の映像の字幕）から1字も足さずに写す。2026-12-09 英語を主・中国語を添える形に変更 */
 :root{color-scheme:light;--paper:#f3ece0;--paper2:#ebe1d0;--ink:#2b2118;--soft:#6b5a45;--brick:#8a2b1c;--gold:#9a7a45;--line:#c9b89a}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
@@ -29,29 +29,33 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0
 .intro .kicker{font-size:13px;letter-spacing:.35em;color:var(--soft)}
 .intro h1{font-size:clamp(34px,5vw,56px);font-weight:300;line-height:1.1;margin:10px 0 0}
 .intro .sub{letter-spacing:.16em;font-size:clamp(15px,1.8vw,18px)}
-/* 章 */
-.chap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,72px);padding:clamp(44px,7vw,100px) 0;border-top:1px solid var(--line);scroll-margin-top:20px}
-.chap:nth-of-type(even) .pic{order:2}
+/* 章＝英語が主（大きい明朝の斜体）、中国語はPVの字幕を小さく添える（2026-12-09まるちゃん「英語が主じゃないと」「教科書みたい」） */
+.chap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(28px,6vw,96px);padding:clamp(48px,8vw,120px) 0;border-top:1px solid var(--line);scroll-margin-top:20px}
+.chap.r .pic{order:2}
 .pic img{width:100%;aspect-ratio:3/4;object-fit:cover}
-.txt{display:flex;flex-direction:column;align-items:center}
-.n{font-size:clamp(34px,4vw,46px);color:var(--brick);line-height:1}
-.t{font-size:15px;letter-spacing:.3em;color:var(--soft);margin:8px 0 28px}
-.tate{writing-mode:vertical-rl;font-size:clamp(18px,2vw,22px);line-height:2.3;letter-spacing:.22em;min-height:15.5em}
-.tate p{margin:0}
+.txt{max-width:440px}
+.n{font-size:15px;letter-spacing:.3em;color:var(--brick);font-family:"Cormorant Garamond",Georgia,serif;font-style:normal}
+.h{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:300;font-size:clamp(34px,4.2vw,54px);line-height:1.05;margin:10px 0 0}
+.t{font-size:13px;letter-spacing:.3em;color:var(--soft);margin-top:10px}
+.en{font-family:"Cormorant Garamond",Georgia,serif;font-weight:300;font-size:clamp(21px,2.1vw,26px);line-height:1.6;margin:clamp(24px,3vw,40px) 0 0}
+.en p,.zh p{margin:0}
+.zh{font-size:14px;line-height:2;letter-spacing:.14em;color:var(--soft);margin-top:24px;padding-top:20px;border-top:1px solid var(--line);max-width:300px}
 /* 結び＝PVの最後の瓶の場面 */
-.end{border-top:1px solid var(--line);text-align:center;padding:clamp(56px,8vw,110px) 0}
-.end .pre{font-size:clamp(17px,2vw,20px);letter-spacing:.3em;color:var(--soft)}
-.end .name{font-size:clamp(28px,4vw,42px);letter-spacing:.14em;margin:6px 0 0}
-.end .name span{color:var(--gold)}
-.end img{width:min(420px,80%);margin:34px auto 0;aspect-ratio:4/5;object-fit:cover}
-.btn{display:inline-block;margin-top:34px;padding:14px 44px;letter-spacing:.25em;font-size:14px;background:var(--brick);color:#fff;border:1px solid var(--brick)}
+.end{border-top:1px solid var(--line);text-align:center;padding:clamp(56px,8vw,120px) 0}
+.end .pre{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:clamp(20px,2.2vw,26px);color:var(--soft)}
+.end .name{font-family:"Cormorant Garamond",Georgia,serif;font-weight:300;font-size:clamp(40px,6vw,76px);line-height:1.05;margin:6px 0 0}
+.end .name i{color:var(--gold)}
+.end .en{margin:0 auto;max-width:560px}
+.end .zh{margin:18px auto 0;border:0;padding:0;max-width:none}
+.end img{width:min(420px,80%);margin:40px auto 0;aspect-ratio:4/5;object-fit:cover}
+.btn{display:inline-block;margin-top:36px;padding:14px 44px;letter-spacing:.25em;font-size:14px;background:var(--brick);color:#fff;border:1px solid var(--brick)}
 .btn:hover{background:#6f2014}
+.intro .en{margin:14px auto 0;max-width:640px;font-style:italic}
 footer{background:var(--ink);color:#a8977c;text-align:center;padding:26px 0;font:12.5px "Cormorant Garamond",Georgia,serif;letter-spacing:.2em}
 @media (max-width:720px){
- .chap{grid-template-columns:minmax(0,1fr);gap:30px}
- .chap:nth-of-type(even) .pic{order:0}
- .pic img{width:min(420px,100%);margin:0 auto}
- .tate{min-height:0}
+ .chap{grid-template-columns:minmax(0,1fr);gap:28px}
+ .chap.r .pic{order:0}
+ .pic img{width:min(440px,100%)}
 }
 </style></head><body>
 <header><div class="wrap"><nav><a class="logo it" href="../top-whale-one/">№31</a><a class="back" href="../top-whale-one/">← 返回首頁</a></nav></div></header>
@@ -61,38 +65,44 @@ footer{background:var(--ink);color:#a8977c;text-align:center;padding:26px 0;font
  <div class="kicker">BRAND STORY</div>
  <h1 class="it">The Story of No.31</h1>
  <div class="rule"></div>
- <div class="sub">海洋哲學家與沙漠奇蹟交織而成的故事</div>
+ <div class="en">A story woven by the philosopher of the sea and the miracle of the desert.</div>
+ <div class="sub" style="margin-top:12px;font-size:14px;color:var(--soft)">海洋哲學家與沙漠奇蹟交織而成的故事</div>
 </section>
 
 <section class="chap" id="ch1">
  <div class="pic"><img class="ticket" src="img/s1.jpg" alt="躍出海面的抹香鯨"></div>
- <div class="txt"><div class="n it">I.</div><div class="t">大海的哲學家</div>
-  <div class="tate"><p>這一切，始於１９７０年代，</p><p>為了拯救</p><p>抹香鯨…</p></div></div>
+ <div class="txt"><div class="n">CHAPTER I</div><h2 class="h">The Philosopher of the Sea</h2><div class="t">大海的哲學家</div>
+  <div class="en"><p>It all began in the 1970s —</p><p>with a mission to save</p><p>the sperm whale.</p></div>
+  <div class="zh"><p>這一切，始於1970年代，</p><p>為了拯救</p><p>抹香鯨…</p></div></div>
 </section>
 
-<section class="chap" id="ch2">
+<section class="chap r" id="ch2">
  <div class="pic"><img class="ticket" src="img/s2.jpg" alt="美國農業部的建築"></div>
- <div class="txt"><div class="n it">II.</div><div class="t">一個國家的選擇</div>
-  <div class="tate"><p>為了尋找當時工業不可或缺的</p><p>鯨油替代品，</p><p>美國農業部（USDA）</p><p>展開了研究。</p><p>答案，就是荷荷芭…</p></div></div>
+ <div class="txt"><div class="n">CHAPTER II</div><h2 class="h">A Nation’s Choice</h2><div class="t">一個國家的選擇</div>
+  <div class="en"><p>In search of a substitute for whale oil,</p><p>then indispensable to industry,</p><p>the U.S. Department of Agriculture</p><p>began its research.</p><p>The answer was jojoba.</p></div>
+  <div class="zh"><p>為了尋找當時工業不可或缺的</p><p>鯨油替代品，</p><p>美國農業部（USDA）</p><p>展開了研究。</p><p>答案，就是荷荷芭…</p></div></div>
 </section>
 
 <section class="chap" id="ch3">
  <div class="pic"><img class="ticket" src="img/s3.jpg" alt="一望無際的荷荷芭田"></div>
- <div class="txt"><div class="n it">III.</div><div class="t">150萬棵之中</div>
-  <div class="tate"><p>研究團隊</p><p>耗費長達３０年的歲月，</p><p>從１５０萬棵荷荷芭樹中</p><p>層層嚴選…</p></div></div>
+ <div class="txt"><div class="n">CHAPTER III</div><h2 class="h">One in 1,500,000</h2><div class="t">150萬棵之中</div>
+  <div class="en"><p>Over thirty years,</p><p>the research team selected, and selected again,</p><p>from 1,500,000 jojoba plants.</p></div>
+  <div class="zh"><p>研究團隊</p><p>耗費長達30年的歲月，</p><p>從150萬棵荷荷芭樹中</p><p>層層嚴選…</p></div></div>
 </section>
 
-<section class="chap" id="ch4">
+<section class="chap r" id="ch4">
  <div class="pic"><img class="ticket" src="img/s4.jpg" alt="亞利桑那沙漠的星空"></div>
- <div class="txt"><div class="n it">IV.</div><div class="t">亞利桑那的夜</div>
-  <div class="tate"><p>最終抵達的</p><p>是擁有最高品質的</p><p>至高荷荷芭…</p></div></div>
+ <div class="txt"><div class="n">CHAPTER IV</div><h2 class="h">An Arizona Night</h2><div class="t">亞利桑那的夜</div>
+  <div class="en"><p>What they finally reached</p><p>was jojoba of the very highest quality.</p></div>
+  <div class="zh"><p>最終抵達的</p><p>是擁有最高品質的</p><p>至高荷荷芭…</p></div></div>
 </section>
 
 <section class="end">
- <div class="pre">那就是</div>
- <div class="name">荷荷芭精華 <span class="it">No.31</span></div>
+ <div class="pre">That is —</div>
+ <div class="name">Jojoba Essence <i>No.31</i></div>
  <div class="rule"></div>
- <div class="sub">從１５０萬之中 脫穎而出<br>真正的顛峰 獻給您的肌膚</div>
+ <div class="en"><p>Chosen from 1,500,000.</p><p>The true pinnacle, for your skin.</p></div>
+ <div class="zh"><p>那就是 荷荷芭精華 No.31</p><p>從150萬之中 脫穎而出　真正的顛峰 獻給您的肌膚</p></div>
  <img class="ticket" src="img/product.jpg" alt="荷荷芭精華 No.31">
  <a class="btn" href="../top-whale-one/#shop">前往選購</a>
 </section>
