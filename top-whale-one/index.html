@@ -25,7 +25,7 @@ header{border-bottom:1px solid var(--line)}
 nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px;padding:16px 0}
 .logo{font-size:34px;line-height:1;color:var(--brick)}
 .menu{display:flex;flex-wrap:wrap;gap:6px 30px;font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:14px;letter-spacing:.22em;text-transform:uppercase}
-.menu a{padding:8px 0;border-bottom:1px solid transparent}.menu a:hover{border-color:var(--brick)}
+.menu a{display:flex;flex-direction:column;align-items:center;padding:6px 0;border-bottom:1px solid transparent;line-height:1.3}.menu small{font-family:"Noto Serif TC","PMingLiU",serif;font-size:10.5px;letter-spacing:.2em;text-transform:none;color:var(--soft);margin-top:2px}.menu .cart small{color:var(--brick)}.menu a:hover{border-color:var(--brick)}
 .menu .cart{color:var(--brick)}
 .rule{width:140px;height:1px;background:var(--gold);margin:20px auto;position:relative}
 .rule::after{content:"✦";position:absolute;left:50%;top:-11px;transform:translateX(-50%);background:var(--paper);padding:0 8px;color:var(--gold);font-size:13px}
@@ -104,7 +104,7 @@ footer .copy a:hover{color:#d9cbb3}
 <div class="note">見本ページです。文・値段・リンク先は仮置きです。</div>
 <header><div class="wrap"><nav>
  <a class="logo it" href="#top">№31</a>
- <div class="menu"><a href="#shop">Shop</a><a href="../story/">Story</a><a href="#label">How to Use</a><a href="#top">Account</a><a class="cart" href="#shop">Cart</a></div>
+ <div class="menu"><a href="#shop">Shop<small>商品</small></a><a href="../story/">Story<small>品牌故事</small></a><a href="#label">How to Use<small>使用方法</small></a><a href="#top">Account<small>會員</small></a><a class="cart" href="#shop">Cart<small>購物車</small></a></div>
 </nav></div></header>
 
 <main id="top">
