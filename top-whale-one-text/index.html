@@ -134,6 +134,25 @@ footer .copy a:hover{color:#d9cbb3}
  <div class="fvtx"><div class="l1">One in 1,500,000</div><div class="l2">荷荷芭精華</div><div class="logo2">№31</div><div class="rule2"></div></div>
  <a class="scroll" href="#story">SCROLL</a>
 </section>
+<script>{
+/* 瓶の写真は、文字に瓶がかからないよう、瓶の左端が文字の右端より右に来る位置まで写真を右へずらす（2026-12-10まるちゃん）。
+   瓶は写真の横幅の 68.4%〜80.6% の位置。画面が狭くて入りきらない時は、瓶が切れない一番右に置く。 */
+const fv=document.querySelector(".fv"),im=fv&&fv.querySelectorAll(".sl img")[2];
+function placeBottle(){
+  if(!im||!im.naturalWidth)return;
+  const W=fv.clientWidth,H=fv.clientHeight,s=Math.max(W/im.naturalWidth,H/im.naturalHeight),Iw=im.naturalWidth*s;
+  if(Iw<=W)return;
+  const fr=fv.getBoundingClientRect();
+  let tr=0;fv.querySelectorAll(".fvtx>*").forEach(e=>{const r=e.getBoundingClientRect();if(r.width)tr=Math.max(tr,r.right-fr.left)});
+  const L=.684*Iw,R=.806*Iw,gap=Math.max(20,W*.03);
+  let o=L-(tr+gap);                 /* 瓶の左端を文字の右端＋すき間に合わせる */
+  o=Math.max(o,R-(W-12));           /* 瓶の右端が画面から切れないように */
+  o=Math.min(Math.max(o,0),Iw-W);
+  im.style.objectPosition=(o/(Iw-W)*100).toFixed(2)+"% 55%";
+}
+placeBottle();addEventListener("resize",placeBottle);if(im)im.addEventListener("load",placeBottle);
+if(document.fonts)document.fonts.ready.then(placeBottle);
+}</script>
 
 
 <section class="story" id="story"><div class="wrap">
