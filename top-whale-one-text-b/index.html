@@ -151,8 +151,15 @@ function placeBottle(){
   o=Math.min(Math.max(o,0),Iw-W);
   im.style.objectPosition=(o/(Iw-W)*100).toFixed(2)+"% 55%";
 }
-placeBottle();addEventListener("resize",placeBottle);if(im)im.addEventListener("load",placeBottle);
-if(document.fonts)document.fonts.ready.then(placeBottle);
+/* 写真の下端を画面の下端にそろえる（スマホは上のメニューが2段になり、下の印が画面の外に出ていた） */
+let lastW=0;
+function fitFv(force){
+  if(!fv||(!force&&innerWidth===lastW))return;lastW=innerWidth;  /* スマホで上の住所欄が出入りした時は動かさない */
+  fv.style.height=Math.max(420,Math.round(innerHeight-(fv.getBoundingClientRect().top+scrollY)))+"px";
+}
+function both(f){fitFv(f);placeBottle()}
+both(true);addEventListener("resize",()=>both(false));if(im)im.addEventListener("load",placeBottle);
+if(document.fonts)document.fonts.ready.then(()=>both(true));
 }</script>
 
 
