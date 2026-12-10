@@ -144,7 +144,9 @@ header nav{flex-wrap:nowrap!important;justify-content:space-between!important}
 .fv .sl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease}
 .fv .sl img.on{opacity:1}
 .fv::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(30,20,10,.38),rgba(30,20,10,.12) 70%);pointer-events:none}
-.fvtx{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#f7efe2;text-shadow:0 1px 14px rgba(20,12,4,.45);padding:0 18px}
+.fvtx{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#f7efe2;text-shadow:0 1px 14px rgba(20,12,4,.45);padding:0 18px;transition:opacity 1.1s ease}
+.fv.notext .fvtx{opacity:0}
+.fv::after{transition:opacity 1.1s ease}.fv.notext::after{opacity:0}
 .fvtx .l1{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(28px,4.2vw,50px);line-height:1.1;letter-spacing:.04em}
 .fvtx .l2{font-size:clamp(12px,1.2vw,15px);letter-spacing:.5em;margin-top:clamp(8px,1.4vh,14px);padding-left:.5em}
 .fvtx .logo2{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(96px,15vw,190px);line-height:.9;margin-top:clamp(18px,4vh,46px)}
@@ -154,21 +156,18 @@ header nav{flex-wrap:nowrap!important;justify-content:space-between!important}
  <div class="fvtx"><div class="l1">One in 1,500,000</div><div class="l2">荷荷芭精華</div><div class="logo2">№31</div><div class="rule2"></div></div>
 </section>
 <script>{
-/* 瓶の写真は、文字に瓶がかからないよう、瓶の左端が文字の右端より右に来る位置まで写真を右へずらす（2026-12-10まるちゃん）。
-   瓶は写真の横幅の 68.4%〜80.6% の位置。画面が狭くて入りきらない時は、瓶が切れない一番右に置く。 */
+/* 瓶の写真の時は文字を消し、瓶を画面の真ん中に置く（2026-12-10まるちゃん「びんのがぞうはもじはなくして、瓶が真ん中にくるように」）。
+   瓶は写真の横幅の 68.4%〜80.6%（真ん中は 74.5%）の位置。 */
 const fv=document.querySelector(".fv"),im=fv&&fv.querySelectorAll(".sl img")[2];
 function placeBottle(){
   if(!im||!im.naturalWidth)return;
   const W=fv.clientWidth,H=fv.clientHeight,s=Math.max(W/im.naturalWidth,H/im.naturalHeight),Iw=im.naturalWidth*s;
   if(Iw<=W)return;
-  const fr=fv.getBoundingClientRect();
-  let tr=0;fv.querySelectorAll(".fvtx>*").forEach(e=>{const r=e.getBoundingClientRect();if(r.width)tr=Math.max(tr,r.right-fr.left)});
-  const L=.684*Iw,R=.806*Iw,gap=Math.max(20,W*.03);
-  let o=L-(tr+gap);                 /* 瓶の左端を文字の右端＋すき間に合わせる */
-  o=Math.max(o,R-(W-12));           /* 瓶の右端が画面から切れないように */
-  o=Math.min(Math.max(o,0),Iw-W);
+  const o=Math.min(Math.max(.745*Iw-W/2,0),Iw-W);   /* 瓶の真ん中を画面の真ん中に */
   im.style.objectPosition=(o/(Iw-W)*100).toFixed(2)+"% 55%";
 }
+/* 瓶の写真が出ている間は、文字をゆっくり消す */
+if(im)new MutationObserver(()=>fv.classList.toggle("notext",im.classList.contains("on"))).observe(im,{attributes:true,attributeFilter:["class"]});
 /* 写真の下端を画面の下端にそろえる（スマホは上のメニューが2段になり、下の印が画面の外に出ていた） */
 let lastW=0;
 function fitFv(force){
