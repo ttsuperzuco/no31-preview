@@ -139,10 +139,12 @@ header nav{flex-wrap:nowrap!important;justify-content:space-between!important}
 
 <main id="top">
 <style>
-.fv{position:relative;height:max(460px,calc(100svh - 150px));overflow:hidden;background:#2b2118}
+.fv{position:relative;height:max(460px,calc(100svh - 150px));overflow:hidden;background:#181512}
 .fv .sl{position:absolute;inset:0;height:auto}
 .fv .sl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease}
 .fv .sl img.on{opacity:1}
+/* 瓶の写真：端を暗い背景へぼかしてなじませる（左右はゆっくり、上下は短く） */
+.fv .sl img:nth-child(3){-webkit-mask-image:linear-gradient(90deg,transparent 18%,#000 52%,#000 86%,transparent 100%),linear-gradient(180deg,transparent 0,#000 12%,#000 86%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 18%,#000 52%,#000 86%,transparent 100%),linear-gradient(180deg,transparent 0,#000 12%,#000 86%,transparent 100%);mask-composite:intersect}
 .fv::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(30,20,10,.38),rgba(30,20,10,.12) 70%);pointer-events:none}
 .fvtx{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#f7efe2;text-shadow:0 1px 14px rgba(20,12,4,.45);padding:0 18px;transition:opacity 1.1s ease}
 .fv.notext .fvtx{opacity:0}
@@ -152,22 +154,23 @@ header nav{flex-wrap:nowrap!important;justify-content:space-between!important}
 .fvtx .logo2{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(96px,15vw,190px);line-height:.9;margin-top:clamp(18px,4vh,46px)}
 .fvtx .rule2{width:120px;height:1px;background:rgba(247,239,226,.75);margin-top:clamp(14px,2.6vh,26px)}
 </style>
-<section class="fv"><div class="sl"><img class="on" src="img/hero.jpg" alt="No.31" style="object-position:center 40%"><img src="img/hero2.jpg" alt="No.31" style="object-position:center 30%"><img src="img/hero3.jpg" alt="No.31" style="object-position:60% 55%"></div>
+<section class="fv"><div class="sl"><img class="on" src="img/hero.jpg" alt="No.31" style="object-position:center 40%"><img src="img/hero2.jpg" alt="No.31" style="object-position:center 30%"><img src="img/hero3.jpg" alt="No.31" style="object-position:74.5% 51%"></div>
  <div class="fvtx"><div class="l1">One in 1,500,000</div><div class="l2">荷荷芭精華</div><div class="logo2">№31</div><div class="rule2"></div></div>
 </section>
 <script>{
-/* 瓶の写真の時は文字を消し、瓶を画面の真ん中に置く（2026-12-10まるちゃん「びんのがぞうはもじはなくして、瓶が真ん中にくるように」）。
-   右を広げた写真（1820x630）では、瓶の真ん中は横幅の 57.3% の位置。 */
+/* 瓶の写真の時は文字を消し、瓶を画面の真ん中に、画面の高さの半分くらいの大きさで置く。
+   写真の端は暗い背景へなじませる（2026-12-10まるちゃん「瓶が真ん中にくるように」「瓶デカすぎるだろ」）。
+   写真は 1400x630。瓶の真ん中は横 74.5%・縦 50.8%、瓶の高さは写真の高さの 82%。 */
 const fv=document.querySelector(".fv"),im=fv&&fv.querySelectorAll(".sl img")[2];
 function placeBottle(){
-  if(!im||!im.naturalWidth)return;
-  const W=fv.clientWidth,H=fv.clientHeight,s=Math.max(W/im.naturalWidth,H/im.naturalHeight),Iw=im.naturalWidth*s;
-  if(Iw<=W)return;
-  const o=Math.min(Math.max(.573*Iw-W/2,0),Iw-W);   /* 瓶の真ん中を画面の真ん中に */
-  im.style.objectPosition=(o/(Iw-W)*100).toFixed(2)+"% 55%";
+  if(!im)return;
+  const W=fv.clientWidth,H=fv.clientHeight;
+  const h=Math.round(H*.5/.82),w=Math.round(h*1400/630);      /* 瓶＝画面の高さの5割 */
+  Object.assign(im.style,{inset:"auto",objectFit:"fill",width:w+"px",height:h+"px",
+    left:Math.round(W/2-.745*w)+"px",top:Math.round(H*.5-.508*h)+"px"});
 }
 /* 瓶の写真が出ている間は、文字をゆっくり消す */
-if(im)new MutationObserver(()=>fv.classList.toggle("notext",im.classList.contains("on"))).observe(im,{attributes:true,attributeFilter:["class"]});
+if(im)new MutationObserver(()=>{const on=im.classList.contains("on");fv.classList.toggle("notext",on);if(on)placeBottle()}).observe(im,{attributes:true,attributeFilter:["class"]});
 /* 写真の下端を画面の下端にそろえる（スマホは上のメニューが2段になり、下の印が画面の外に出ていた） */
 let lastW=0;
 function fitFv(force){
