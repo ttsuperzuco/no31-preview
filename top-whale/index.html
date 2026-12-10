@@ -194,7 +194,7 @@ if(document.fonts)document.fonts.ready.then(fitHero);
    はみ出す時だけ字を小さくする。4つの章の題は同じ大きさにそろえる。 */
 function fitOneLine(){
   const one=e=>{e.style.whiteSpace="nowrap";e.style.fontSize="";let fs=parseFloat(getComputedStyle(e).fontSize),n=0;
-    while(e.scrollWidth>e.clientWidth+.5&&fs>9&&n++<60){fs-=.5;e.style.fontSize=fs+"px"}return fs};
+    while(e.scrollWidth>e.clientWidth+.5&&fs>7&&n++<60){fs-=.5;e.style.fontSize=fs+"px"}return fs};
   document.querySelectorAll("h1.it,h2.it,h3.it,div.it:not(.h),.fvtx .l1").forEach(one);
   const ch=[...document.querySelectorAll(".ch .h")];if(ch.length){const m=Math.min(...ch.map(one));ch.forEach(e=>e.style.fontSize=m+"px")}
 }
