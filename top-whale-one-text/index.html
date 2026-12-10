@@ -166,7 +166,7 @@ function placeBottle(){
   if(!im)return;
   const W=fv.clientWidth,H=fv.clientHeight;
   const h=Math.round(H*.5/.82),w=Math.round(h*1400/630);      /* 瓶＝画面の高さの5割 */
-  Object.assign(im.style,{inset:"auto",objectFit:"fill",width:w+"px",height:h+"px",
+  Object.assign(im.style,{inset:"auto",objectFit:"fill",maxWidth:"none",maxHeight:"none",width:w+"px",height:h+"px",
     left:Math.round(W/2-.745*w)+"px",top:Math.round(H*.5-.508*h)+"px"});
 }
 /* 瓶の写真が出ている間は、文字をゆっくり消す */
