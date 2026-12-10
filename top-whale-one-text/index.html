@@ -152,18 +152,18 @@ header nav{flex-wrap:nowrap!important;justify-content:space-between!important}
 .fvtx .logo2{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(96px,15vw,190px);line-height:.9;margin-top:clamp(18px,4vh,46px)}
 .fvtx .rule2{width:120px;height:1px;background:rgba(247,239,226,.75);margin-top:clamp(14px,2.6vh,26px)}
 </style>
-<section class="fv"><div class="sl"><img class="on" src="img/hero.jpg" alt="No.31" style="object-position:center 40%"><img src="img/hero2.jpg" alt="No.31" style="object-position:center 30%"><img src="img/hero3.jpg" alt="No.31" style="object-position:76% 55%"></div>
+<section class="fv"><div class="sl"><img class="on" src="img/hero.jpg" alt="No.31" style="object-position:center 40%"><img src="img/hero2.jpg" alt="No.31" style="object-position:center 30%"><img src="img/hero3.jpg" alt="No.31" style="object-position:60% 55%"></div>
  <div class="fvtx"><div class="l1">One in 1,500,000</div><div class="l2">荷荷芭精華</div><div class="logo2">№31</div><div class="rule2"></div></div>
 </section>
 <script>{
 /* 瓶の写真の時は文字を消し、瓶を画面の真ん中に置く（2026-12-10まるちゃん「びんのがぞうはもじはなくして、瓶が真ん中にくるように」）。
-   瓶は写真の横幅の 68.4%〜80.6%（真ん中は 74.5%）の位置。 */
+   右を広げた写真（1820x630）では、瓶の真ん中は横幅の 57.3% の位置。 */
 const fv=document.querySelector(".fv"),im=fv&&fv.querySelectorAll(".sl img")[2];
 function placeBottle(){
   if(!im||!im.naturalWidth)return;
   const W=fv.clientWidth,H=fv.clientHeight,s=Math.max(W/im.naturalWidth,H/im.naturalHeight),Iw=im.naturalWidth*s;
   if(Iw<=W)return;
-  const o=Math.min(Math.max(.745*Iw-W/2,0),Iw-W);   /* 瓶の真ん中を画面の真ん中に */
+  const o=Math.min(Math.max(.573*Iw-W/2,0),Iw-W);   /* 瓶の真ん中を画面の真ん中に */
   im.style.objectPosition=(o/(Iw-W)*100).toFixed(2)+"% 55%";
 }
 /* 瓶の写真が出ている間は、文字をゆっくり消す */
