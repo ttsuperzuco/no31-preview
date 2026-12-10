@@ -108,7 +108,7 @@ footer .copy a:hover{color:#d9cbb3}
  .ch .t{font-size:9.5px;letter-spacing:.06em;margin-top:3px}
  nav{justify-content:center}.menu{justify-content:center;gap:4px 18px}
 }
-nav{flex-wrap:nowrap!important;justify-content:space-between!important}
+header nav{flex-wrap:nowrap!important;justify-content:space-between!important}
 .ic{display:flex;align-items:center;gap:clamp(16px,2.2vw,28px)}
 .ic a,.ic button{position:relative;display:block;width:27px;height:27px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;transition:color .2s}
 .ic a:hover,.ic button:hover{color:var(--brick)}
@@ -125,7 +125,7 @@ nav{flex-wrap:nowrap!important;justify-content:space-between!important}
 .drawer a{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:13px 2px;border-bottom:1px solid var(--line);font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:17px;letter-spacing:.2em;text-transform:uppercase}
 .drawer a small{font-family:"Noto Serif TC","PMingLiU",serif;font-size:12px;letter-spacing:.18em;color:var(--soft);text-transform:none}
 .drawer a:hover{color:var(--brick)}
-@media(max-width:760px){.logo{font-size:30px}nav{padding:12px 0}}
+@media(max-width:760px){.logo{font-size:30px}header nav{padding:12px 0}}
 </style></head><body>
 <div class="note">見本ページです。文・値段・リンク先は仮置きです。</div>
 <header><div class="wrap"><nav>
@@ -252,14 +252,14 @@ const sl=[...document.querySelectorAll(".sl img")];
 if(sl.length>1){let i=0;setInterval(()=>{if(document.hidden)return;sl[i].classList.remove("on");i=(i+1)%sl.length;sl[i].classList.add("on")},5000)}
 }</script>
 <div class="dim" hidden></div>
-<nav class="drawer" aria-label="Menu" hidden>
+<div class="drawer" role="dialog" aria-modal="true" aria-label="Menu" hidden>
  <button type="button" class="close" aria-label="Close 關閉"><svg viewBox="0 0 24 24"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg></button>
  <div class="dlogo it">№31</div><div class="rule"></div>
  <a href="#shop">Shop<small>商品</small></a><a href="../story/">Story<small>品牌故事</small></a><a href="#label">How to Use<small>使用方法</small></a><a href="#top">Account<small>會員</small></a><a href="#shop">Cart<small>購物車</small></a><a href="../policy/">Policy<small>政策＆條款</small></a>
-</nav>
+</div>
 <script>{
 const b=document.querySelector(".menubtn"),d=document.querySelector(".drawer"),m=document.querySelector(".dim");
-function op(o){d.hidden=m.hidden=!o;b.setAttribute("aria-expanded",o);document.body.style.overflow=o?"hidden":"";if(o)d.querySelector(".close").focus();else b.focus()}
+function op(o){d.hidden=m.hidden=!o;b.setAttribute("aria-expanded",o);document.body.style.overflow=o?"hidden":"";if(o)d.querySelector(".close").focus({focusVisible:false});else b.focus({focusVisible:false})}
 b.addEventListener("click",()=>op(true));d.querySelector(".close").addEventListener("click",()=>op(false));m.addEventListener("click",()=>op(false));
 d.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>op(false)));addEventListener("keydown",e=>{if(e.key==="Escape"&&!d.hidden)op(false)});
 }</script>
